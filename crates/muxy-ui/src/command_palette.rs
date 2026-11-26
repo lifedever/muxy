@@ -7,7 +7,8 @@ use gpui::{
 };
 
 use crate::picker::{
-    Picker, PickerConfig, PickerEvent, PickerItem, PickerRow, PickerSelectionStyle, PickerStatus,
+    Picker, PickerConfig, PickerEvent, PickerItem, PickerLeading, PickerRow, PickerSelectionStyle,
+    PickerStatus,
 };
 use crate::theme::{Metrics, Theme};
 use crate::tr;
@@ -31,6 +32,8 @@ pub struct Command<A> {
     current: bool,
     keep_open: bool,
     badge: Option<SharedString>,
+    detail: Option<SharedString>,
+    leading: Option<PickerLeading>,
     target: Target<A>,
 }
 
@@ -56,6 +59,8 @@ impl<A> Command<A> {
             current: false,
             keep_open: false,
             badge: None,
+            detail: None,
+            leading: None,
             target: Target::Action(action),
         }
     }
@@ -75,6 +80,8 @@ impl<A> Command<A> {
             current: false,
             keep_open: false,
             badge: None,
+            detail: None,
+            leading: None,
             target: Target::List(Rc::new(provider)),
         }
     }
@@ -121,6 +128,18 @@ impl<A> Command<A> {
         self
     }
 
+    #[must_use]
+    pub fn detail(mut self, detail: impl Into<SharedString>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    #[must_use]
+    pub fn leading(mut self, leading: PickerLeading) -> Self {
+        self.leading = Some(leading);
+        self
+    }
+
     #[cfg(any(test, feature = "test-support"))]
     pub fn is_disabled(&self) -> bool {
         self.disabled
@@ -141,6 +160,8 @@ impl<A> Command<A> {
         row.swatches.clone_from(&self.swatches);
         row.current = self.current;
         row.badge.clone_from(&self.badge);
+        row.detail.clone_from(&self.detail);
+        row.leading.clone_from(&self.leading);
         row.trailing = match (&self.target, &self.shortcut) {
             (Target::Action(_), shortcut) => shortcut.clone(),
             (Target::List(_), Some(shortcut)) => Some(format!("{shortcut}  ›").into()),

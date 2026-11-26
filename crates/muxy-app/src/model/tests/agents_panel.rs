@@ -1429,3 +1429,66 @@ fn background_tab_keys_are_scoped_to_their_agent_and_project() {
         key(AgentProvider::OpenCode, one)
     );
 }
+
+#[gpui::test]
+fn the_palette_lists_agents_waiting_on_you_first_and_opens_the_one_found(cx: &mut TestAppContext) {
+    let (view, cx, fixture) = agents(cx);
+    let [root_pane, _, worktree_pane, _] = fixture.panes;
+    cx.update(|_, cx| {
+        crate::views::workspace::bind_keys(&muxy_app_core::settings::Keymap::default(), cx);
+    });
+    view.update(cx, |model, cx| {
+        model.focus_owner.request_active_pane();
+        cx.notify();
+    });
+    cx.run_until_parked();
+    view.update(cx, |model, cx| {
+        let registry = model.command_registry(true, cx);
+        let rows = |query: &str| -> Vec<_> {
+            registry
+                .items(query)
+                .into_iter()
+                .filter_map(|item| match item {
+                    muxy_ui::picker::PickerItem::Row(row) if row.id.starts_with("agent-") => {
+                        Some((
+                            row.id.to_string(),
+                            row.badge.map(|badge| badge.to_string()),
+                            row.current,
+                        ))
+                    }
+                    _ => None,
+                })
+                .collect()
+        };
+        let id = |session: u64| format!("agent-{}-{session}", ServerId::local());
+        assert_eq!(
+            rows(""),
+            [
+                (id(2), Some("Needs input".to_owned()), false),
+                (id(3), Some("Completed".to_owned()), false),
+                (id(1), Some("Working".to_owned()), true),
+            ],
+            "the one asking for input leads, and the focused agent comes last"
+        );
+        assert_eq!(
+            rows("working"),
+            [(id(1), Some("Working".to_owned()), true)],
+            "a search still finds the focused agent"
+        );
+    });
+
+    cx.simulate_keystrokes(ShortcutId::ToggleCommandPalette.definition().keys[0]);
+    cx.simulate_keystrokes("enter");
+    view.read_with(cx, |model, _| {
+        assert_eq!(model.state.current_project().id, fixture.worktree);
+        assert_eq!(model.active_pane(), Some(worktree_pane));
+    });
+
+    cx.simulate_keystrokes(ShortcutId::ToggleCommandPalette.definition().keys[0]);
+    cx.simulate_input("working");
+    cx.simulate_keystrokes("enter");
+    view.read_with(cx, |model, _| {
+        assert_eq!(model.state.current_project().id, fixture.root);
+        assert_eq!(model.active_pane(), Some(root_pane));
+    });
+}

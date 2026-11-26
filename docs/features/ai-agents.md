@@ -136,6 +136,13 @@ focus. Use the arrow keys and Return to open a row.
   or idle agent finished, at the right of its row. After the app restarts, an
   agent whose finish you already saw shows no time until it finishes again.
 
+The command palette (`Cmd+Shift+P`) lists every agent above its commands:
+agents that need input first, then completed ones you haven't seen, then
+working and idle ones, and the agent in the focused pane last, in bold. A
+Claude Code agent on this computer is titled by the last thing you asked it,
+unless you named its tab. Type part of a title, project, worktree, agent, or
+state to narrow the list, and press Return to open the agent's pane.
+
 ## Saved agent sessions
 
 Click the **Agent Sessions** history icon on the right of the titlebar, or use

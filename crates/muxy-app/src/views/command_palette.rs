@@ -49,6 +49,7 @@ impl AppModel {
     ) -> Registry<Handler> {
         self.reload_themes(cx);
         let mut registry = Registry::default();
+        super::agents_panel::palette::register(&mut registry, self);
         super::workspace::commands::register_listed(&mut registry, self, cx);
         super::sidebar::register_commands(&mut registry, self, cx);
         super::settings::register_commands(&mut registry, self, cx);
