@@ -17,7 +17,9 @@ use muxy_ui::tr;
 use super::{
     clipboard,
     colors::Palette,
-    element, find, input,
+    element, find,
+    glide::Glide,
+    input,
     scroll::{HistoryRequest, Scroll, output_changed},
     scrollbar::Scrollbar,
     selection::{Point, SelectedRow, Selection},
@@ -131,6 +133,7 @@ pub(crate) struct TerminalPane {
     pub(crate) link_hover: super::links::Hover,
     pub(crate) scroll: Scroll,
     pub(crate) slide: Slide,
+    pub(crate) glide: Glide,
     pub(crate) agent_running: bool,
     pub(crate) find: Option<find::Find>,
     pub(crate) find_refresh: Option<Task<()>>,
@@ -273,6 +276,7 @@ impl TerminalPane {
             link_hover: super::links::Hover::default(),
             scroll: Scroll::default(),
             slide: Slide::default(),
+            glide: Glide::default(),
             agent_running: false,
             find: None,
             insert_path: None,
@@ -478,6 +482,9 @@ impl TerminalPane {
         }
         let output_changed = !frame.rows.is_empty() || terminal.grid.cursor != frame.cursor;
         let growth = self.slide.take_growth(terminal.grid.history_total);
+        if growth.is_some() || frame.reset {
+            self.glide.jump();
+        }
         let before = (growth.is_some()
             && following
             && !frame.reset
@@ -1050,6 +1057,24 @@ impl TerminalPane {
         self.terminal.options.output_scroll_animation
             && !self.agent_running
             && !self.input_modes.mouse_tracking
+    }
+
+    pub(crate) fn sample_cursor(&mut self, now: std::time::Instant) -> bool {
+        let height = self.viewport().map(|size| size.rows);
+        let target = self
+            .grid
+            .as_ref()
+            .filter(|_| self.scroll.view.is_none() && self.focused)
+            .and_then(|grid| {
+                let cursor = grid.cursor;
+                (cursor.visible
+                    && cursor.col < grid.size.cols
+                    && cursor.row < height.unwrap_or(grid.size.rows))
+                .then_some((cursor.row, cursor.col))
+            });
+        self.glide
+            .sample(target, self.terminal.options.cursor_animation, now);
+        self.glide.moving(now)
     }
 
     pub(crate) fn sample_slide(&mut self, now: std::time::Instant) -> f32 {
@@ -1789,6 +1814,7 @@ impl TerminalPane {
             self.clear_selection();
         }
         self.restart_cursor_blink(cx);
+        self.glide.typed(cx.background_executor().now());
         if redraw {
             cx.notify();
         }
@@ -3353,5 +3379,46 @@ mod tests {
         });
         cx.run_until_parked();
         assert!(opened.borrow().is_empty());
+    }
+
+    #[gpui::test]
+    fn the_cursor_jumps_when_output_scrolls_its_line_away(cx: &mut TestAppContext) {
+        fn move_cursor(
+            pane: &mut TerminalPane,
+            seq: u64,
+            col: u16,
+            now: std::time::Instant,
+            cx: &mut Context<TerminalPane>,
+        ) -> bool {
+            let grid = pane.grid.as_ref().unwrap();
+            let frame = ScreenFrame {
+                size: grid.size,
+                graphics: None,
+                seq,
+                reset: false,
+                rows: Vec::new(),
+                cursor: Cursor { col, ..grid.cursor },
+                modes: Modes::default(),
+            };
+            pane.apply(&frame, cx);
+            pane.sample_cursor(now)
+        }
+        let pane = cx.new(|cx| {
+            TerminalPane::new(
+                Palette::new(true),
+                muxy_app_core::settings::TerminalSettings::default(),
+                cx,
+            )
+        });
+        pane.update(cx, |pane, cx| {
+            prepare_mouse(pane);
+            pane.focused = true;
+            let now = std::time::Instant::now();
+            pane.sample_cursor(now);
+            pane.glide.typed(now);
+            assert!(move_cursor(pane, 1, 8, now, cx));
+            pane.metadata(MetadataEvent::History { total_rows: 2 }, cx);
+            assert!(!move_cursor(pane, 2, 2, now, cx));
+        });
     }
 }

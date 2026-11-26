@@ -73,6 +73,8 @@ Use **Settings → Terminal** for:
   the theme's color; leave it empty to use the theme.
 - Copy on select, clearing selection when typing or copying, mouse reporting,
   separate trackpad and mouse wheel speeds, and scrolling to live output.
+- **Smooth cursor movement** (on by default): the cursor glides along the line
+  as you type or move it; moves programs make on their own still jump.
 - **Smooth output scrolling** (off by default): new output slides the view up
   instead of jumping. Full-screen programs, AI agents, and bursts of more than
   half a screen still jump.
