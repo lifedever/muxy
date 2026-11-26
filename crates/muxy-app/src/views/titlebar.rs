@@ -292,7 +292,7 @@ pub(crate) fn navigation(
             theme.bg
         })
         .border_r_1()
-        .border_color(theme.border)
+        .border_color(gpui::transparent_black())
         .map(|bar| top_corners(bar, window, true, false))
         .map(|bar| {
             if cfg!(target_os = "linux") {

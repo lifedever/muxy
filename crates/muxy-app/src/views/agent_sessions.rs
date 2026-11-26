@@ -355,7 +355,7 @@ fn search(model: &AppModel, cx: &mut Context<AppModel>) -> Div {
         .pr(m.spacing2())
         .gap(m.spacing3())
         .border_b_1()
-        .border_color(theme.border)
+        .border_color(theme.divider)
         .child(IconGlyph::new(Icon::Search, m.icon_md(), theme.fg_muted))
         .child(
             div()
@@ -455,7 +455,7 @@ fn notices(model: &AppModel) -> Option<Div> {
             .px(m.spacing4())
             .py(m.spacing3())
             .border_t_1()
-            .border_color(model.theme.border)
+            .border_color(model.theme.divider)
             .text_size(m.font_footnote())
             .text_color(model.theme.fg_muted)
             .children(messages.into_iter().enumerate().map(|(index, message)| {

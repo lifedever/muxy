@@ -32,7 +32,7 @@ pub(crate) fn status_bar(model: &AppModel, cx: &mut Context<AppModel>) -> impl I
         .h(m.status_bar_height())
         .bg(theme.bg)
         .border_t_1()
-        .border_color(theme.border)
+        .border_color(theme.divider)
         .child(
             div()
                 .flex()
@@ -78,7 +78,7 @@ fn item_separator(model: &AppModel) -> AnyElement {
         .w(px(1.0))
         .h_full()
         .flex_none()
-        .bg(model.theme.border)
+        .bg(model.theme.divider)
         .into_any_element()
 }
 
@@ -114,7 +114,7 @@ fn update_control(model: &AppModel, cx: &mut Context<AppModel>) -> Option<AnyEle
             .gap(m.scaled(6.0))
             .pl(m.scaled(8.0))
             .border_l_1()
-            .border_color(theme.border)
+            .border_color(theme.divider)
             .text_color(theme.fg_muted)
             .cursor_pointer()
             .hover(|style| style.text_color(theme.fg))
@@ -259,7 +259,7 @@ fn separator(model: &AppModel) -> AnyElement {
         .w(px(1.0))
         .h_full()
         .flex_none()
-        .bg(model.theme.border)
+        .bg(model.theme.divider)
         .into_any_element()
 }
 

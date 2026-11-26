@@ -76,7 +76,7 @@ pub(in crate::views) fn handle(model: &AppModel, cx: &mut Context<AppModel>) -> 
                 .right_0()
                 .h_full()
                 .w(px(1.0))
-                .bg(model.theme.border)
+                .bg(gpui::transparent_black())
                 .when(model.webviews.sidebar.is_some(), |border| {
                     border.child(model.webview_occlusion())
                 }),

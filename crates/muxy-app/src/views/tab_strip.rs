@@ -473,7 +473,7 @@ fn tab_cell(
         .h_full()
         .overflow_hidden()
         .border_r(px(1.0))
-        .border_color(theme.border)
+        .border_color(theme.divider)
         .cursor_pointer()
         .text_size(model.metrics.scaled(12.0))
         .text_color(foreground)

@@ -528,7 +528,7 @@ impl AppModel {
                                 titlebar::top_corners(header, window, sidebar_width <= 0.0, true)
                             })
                             .child(header)
-                            .child(div().h(px(1.0)).flex_none().bg(theme.border)),
+                            .child(div().h(px(1.0)).flex_none().bg(theme.divider)),
                     )
                     .child(
                         div()
@@ -596,7 +596,7 @@ fn sidebar_divider(model: &AppModel, sidebar_width: f32, window: &Window) -> gpu
         .bottom_0()
         .left(px(sidebar_width - 1.0))
         .w(px(1.0))
-        .bg(model.theme.border)
+        .bg(gpui::transparent_black())
 }
 
 fn empty(model: &AppModel, cx: &mut Context<AppModel>) -> gpui::AnyElement {

@@ -270,7 +270,7 @@ fn group_element(
             .min_w(px(0.0))
             .min_h(px(0.0))
             .child(super::tab_strip::group_strip(group, width, model, cx))
-            .child(div().h(px(1.0)).flex_none().bg(model.theme.border))
+            .child(div().h(px(1.0)).flex_none().bg(model.theme.divider))
             .child(
                 div()
                     .relative()
@@ -422,7 +422,7 @@ fn split(
             .h(grip)
             .w_full(),
     };
-    let border = model.theme.border_solid();
+    let border = model.theme.divider;
     div()
         .relative()
         .size_full()
