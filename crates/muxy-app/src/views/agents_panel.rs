@@ -1,3 +1,5 @@
+pub(crate) mod palette;
+
 use gpui::prelude::FluentBuilder;
 use gpui::{
     AnyElement, Context, DispatchPhase, FontWeight, Hsla, InteractiveElement, IntoElement,
