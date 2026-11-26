@@ -131,6 +131,10 @@ fi
 rm -rf "$OUTGOING"
 
 if $was_running; then
-    open "$DEST"
+    clean_env=()
+    while IFS= read -r name; do
+        clean_env+=(-u "$name")
+    done < <(env | sed -n 's/^\(CLAUDE[A-Z_]*\)=.*/\1/p')
+    env ${clean_env[@]+"${clean_env[@]}"} open "$DEST"
 fi
 echo "installed: $DEST ($BASE_VERSION, $COMMIT)"
