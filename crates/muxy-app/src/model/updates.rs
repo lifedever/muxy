@@ -140,6 +140,7 @@ impl AppModel {
     }
 
     pub(super) fn receive_disconnect(&mut self, cx: &mut Context<Self>) {
+        self.explain_server_loss(cx);
         let notified = self.updates.phase == ServerUpdatePhase::Notified;
         let reconnect =
             notified && !self.server_preferences.control_busy && self.quitting == Quitting::Idle;

@@ -1823,6 +1823,7 @@
 "Server %@ · Update %@ pending. It will restart when all terminal sessions end. Restart Server applies it now and ends running sessions." = "Server %@ · Update %@ pending. It will restart when all terminal sessions end. Restart Server applies it now and ends running sessions.";
 "Server Actions" = "Server Actions";
 "Server Actions for %@" = "Server Actions for %@";
+"Server Disconnected" = "Server Disconnected";
 "Server Rack" = "Server Rack";
 "Server disconnected" = "Server disconnected";
 "Server disconnected. App preferences still work. Connect to edit server settings." = "Server disconnected. App preferences still work. Connect to edit server settings.";
@@ -1985,6 +1986,7 @@
 "Terminal in Home" = "Terminal in Home";
 "Terminal size" = "Terminal size";
 "Terminal transparency" = "Terminal transparency";
+"Terminals on this computer won't respond until Muxy connects to the server again." = "Terminals on this computer won't respond until Muxy connects to the server again.";
 "Terminals that keep running, organized around your projects. This short tour shows you around and sets up the essentials." = "Terminals that keep running, organized around your projects. This short tour shows you around and sets up the essentials.";
 "Test Connection" = "Test Connection";
 "Testing connection…" = "Testing connection…";
