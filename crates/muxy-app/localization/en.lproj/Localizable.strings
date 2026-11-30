@@ -617,6 +617,7 @@
 "Copy Update Command" = "Copy Update Command";
 "Copy on select" = "Copy on select";
 "Copy selected terminal text to the clipboard as soon as you finish selecting." = "Copy selected terminal text to the clipboard as soon as you finish selecting.";
+"Could Not Check for Updates" = "Could Not Check for Updates";
 "Could Not Install Command Line Tool" = "Could Not Install Command Line Tool";
 "Could not check for extension updates: %@" = "Could not check for extension updates: %@";
 "Could not check for or download the latest app update: %@" = "Could not check for or download the latest app update: %@";
@@ -1256,6 +1257,7 @@
 "Music Note" = "Music Note";
 "Music Note List" = "Music Note List";
 "Muxy %@" = "Muxy %@";
+"Muxy %@ Is Available" = "Muxy %@ Is Available";
 "Muxy %@ is downloaded from GitHub and installed in ~/.local/bin on %@. It needs curl and glibc 2.35 or newer there." = "Muxy %@ is downloaded from GitHub and installed in ~/.local/bin on %@. It needs curl and glibc 2.35 or newer there.";
 "Muxy %@ requires a server restart. You can update automatically when all terminal sessions end, or end them now. Terminal panes will close. App-only panes and settings will remain." = "Muxy %@ requires a server restart. You can update automatically when all terminal sessions end, or end them now. Terminal panes will close. App-only panes and settings will remain.";
 "Muxy %@ will install and restart the app when all terminal sessions end. Currently %lld sessions are running, including idle shells and detached sessions." = "Muxy %@ will install and restart the app when all terminal sessions end. Currently %lld sessions are running, including idle shells and detached sessions.";
@@ -1317,6 +1319,7 @@
 "Next screenshot" = "Next screenshot";
 "No Group" = "No Group";
 "No Muxy 1.x configuration was found on this computer. Choose a 1.x backup file instead." = "No Muxy 1.x configuration was found on this computer. Choose a 1.x backup file instead.";
+"No Newer Release" = "No Newer Release";
 "No SSH? Pair instead" = "No SSH? Pair instead";
 "No Shortcut" = "No Shortcut";
 "No agent CLI is installed" = "No agent CLI is installed";
@@ -2104,6 +2107,8 @@
 "This app is no longer installed" = "This app is no longer installed";
 "This backup format is not supported by this version of Muxy" = "This backup format is not supported by this version of Muxy";
 "This branch already has a pull request" = "This branch already has a pull request";
+"This build is based on Muxy %@ and doesn't update itself." = "This build is based on Muxy %@ and doesn't update itself.";
+"This build is based on Muxy %@, the latest official release." = "This build is based on Muxy %@, the latest official release.";
 "This computer connected to remote servers over SSH." = "This computer connected to remote servers over SSH.";
 "This computer forgets the phone's notification key and stops notifying it. The phone stays paired, and gets a new key the next time it connects." = "This computer forgets the phone's notification key and stops notifying it. The phone stays paired, and gets a new key the next time it connects.";
 "This computer has no pairing for it. Pair again with a new link." = "This computer has no pairing for it. Pair again with a new link.";
@@ -2258,6 +2263,7 @@
 "Video" = "Video";
 "Video Fill" = "Video Fill";
 "View" = "View";
+"View Release" = "View Release";
 "Viewfinder" = "Viewfinder";
 "Viewfinder Circle" = "Viewfinder Circle";
 "Violet" = "Violet";
