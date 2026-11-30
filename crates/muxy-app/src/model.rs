@@ -40,6 +40,7 @@ pub(crate) use remote_servers::{
     join_destination, released_version, split_destination,
 };
 mod server_groups;
+mod server_loss;
 mod server_status;
 mod servers;
 pub(crate) use server_status::ServerStatus;
@@ -3360,6 +3361,7 @@ pub(crate) mod tests {
     mod quick_terminal;
     #[cfg(unix)]
     mod remote_parity;
+    mod server_loss;
     mod servers;
     mod session_links;
     mod session_names;
