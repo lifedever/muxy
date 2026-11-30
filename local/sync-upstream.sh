@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-if [[ "$(git rev-parse --abbrev-ref HEAD)" != local ]]; then
-    echo "not on the local branch" >&2
+if [[ "$(git rev-parse --abbrev-ref HEAD)" != main ]]; then
+    echo "not on the main branch" >&2
     exit 1
 fi
 if ! git diff --quiet || ! git diff --cached --quiet; then
@@ -32,13 +32,13 @@ if ! git merge-base --is-ancestor "$CURRENT" "$TARGET"; then
     exit 1
 fi
 
-BACKUP="backup/local-$(date +%Y%m%d-%H%M%S)-$CURRENT"
+BACKUP="backup/main-$(date +%Y%m%d-%H%M%S)-$CURRENT"
 git tag "$BACKUP"
 echo "backup:   $BACKUP"
 echo "our commits:"
-git log --oneline "$CURRENT..refs/heads/local" --
+git log --oneline "$CURRENT..refs/heads/main" --
 
-if ! git rebase --onto "$TARGET" "$CURRENT" local; then
+if ! git rebase --onto "$TARGET" "$CURRENT" main; then
     cat >&2 <<EOF
 
 Conflicts. Resolve them, then: git add <files> && git rebase --continue
