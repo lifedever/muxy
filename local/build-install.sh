@@ -84,12 +84,18 @@ for size in 16 32 128 256 512; do
 done
 iconutil --convert icns --output "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
 
-echo "==> ad-hoc sign"
+IDENTITY="-"
+if security find-identity -v -p codesigning 2>/dev/null | grep -q '"Muxy Dev Local"'; then
+    IDENTITY="Muxy Dev Local"
+    echo "==> sign with $IDENTITY"
+else
+    echo "==> ad-hoc sign (run local/setup-signing.sh once so macOS keeps permissions across builds)"
+fi
 for binary in muxy muxy-server; do
-    codesign --force --sign - "$APP/Contents/MacOS/$binary"
+    codesign --force --sign "$IDENTITY" "$APP/Contents/MacOS/$binary"
 done
-codesign --force --sign - --entitlements packaging/macos/Muxy.entitlements "$APP/Contents/MacOS/muxy-app"
-codesign --force --sign - --entitlements packaging/macos/Muxy.entitlements "$APP"
+codesign --force --sign "$IDENTITY" --entitlements packaging/macos/Muxy.entitlements "$APP/Contents/MacOS/muxy-app"
+codesign --force --sign "$IDENTITY" --entitlements packaging/macos/Muxy.entitlements "$APP"
 codesign --verify --deep --strict "$APP"
 
 if [[ "${1:-}" == "--no-install" ]]; then
