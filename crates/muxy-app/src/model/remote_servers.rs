@@ -50,7 +50,8 @@ pub(crate) enum Install {
 
 pub(crate) fn released_version() -> Option<&'static str> {
     let version = env!("CARGO_PKG_VERSION");
-    (!cfg!(debug_assertions) && version != "2.0.0-beta-0").then_some(version)
+    (!cfg!(debug_assertions) && muxy_core::release::Version::parse(version).is_some())
+        .then_some(version)
 }
 
 pub(super) fn install_command(version: &str) -> String {

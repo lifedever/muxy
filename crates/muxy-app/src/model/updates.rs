@@ -327,6 +327,9 @@ impl AppModel {
     }
 
     pub(crate) fn check_for_updates(&mut self, manual: bool, cx: &mut Context<Self>) {
+        if Self::check_upstream(manual, cx) {
+            return;
+        }
         if self.quitting != Quitting::Idle {
             return;
         }
