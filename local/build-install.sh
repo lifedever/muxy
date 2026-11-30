@@ -52,9 +52,12 @@ done
 python3 -I - "$ROOT" "$APP/Contents/Info.plist" "$BASE_VERSION" "$COMMIT" <<'PY'
 import pathlib
 import plistlib
+import re
 import sys
 
 root, plist, base, commit = sys.argv[1:5]
+manifest = (pathlib.Path(root) / "Cargo.toml").read_text()
+version = re.search(r'\[workspace\.package\]\nversion = "([^"\n]+)"', manifest)[1]
 sys.path.insert(0, str(pathlib.Path(root) / "scripts"))
 from release import bundle_info
 
@@ -62,7 +65,7 @@ info = bundle_info("2.0.0-beta.1", "1")
 info.update(
     CFBundleShortVersionString=base,
     CFBundleVersion="0",
-    MuxyVersion="2.0.0-beta-0",
+    MuxyVersion=version,
     CFBundleGetInfoString=f"Muxy Beta {base} local {commit}",
 )
 pathlib.Path(plist).write_bytes(plistlib.dumps(info))
