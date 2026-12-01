@@ -27,20 +27,27 @@ pub(crate) fn register(registry: &mut Registry<Handler>, model: &AppModel) {
             Reverse(agent.finished_at),
         )
     });
-    let claude: Vec<SessionId> = agents
-        .iter()
-        .filter(|agent| agent.server.is_local() && agent.provider == AgentProvider::Claude)
-        .map(|agent| agent.session)
-        .collect();
-    let prompts = std::env::home_dir()
-        .map(|home| claude::last_prompts(&home, &claude))
-        .unwrap_or_default();
+    let prompts = last_prompts(&claude_sessions(&agents));
     for agent in &agents {
         registry.register(command(agent, &prompts, model).current(is_focused(agent)));
     }
 }
 
-fn attention(status: AgentStatus) -> u8 {
+pub(super) fn claude_sessions(agents: &[RunningAgent]) -> Vec<SessionId> {
+    agents
+        .iter()
+        .filter(|agent| agent.server.is_local() && agent.provider == AgentProvider::Claude)
+        .map(|agent| agent.session)
+        .collect()
+}
+
+pub(super) fn last_prompts(sessions: &[SessionId]) -> HashMap<SessionId, String> {
+    std::env::home_dir()
+        .map(|home| claude::last_prompts(&home, sessions))
+        .unwrap_or_default()
+}
+
+pub(super) fn attention(status: AgentStatus) -> u8 {
     match status {
         AgentStatus::Blocked => 0,
         AgentStatus::Completed => 1,
@@ -49,11 +56,11 @@ fn attention(status: AgentStatus) -> u8 {
     }
 }
 
-fn command(
+pub(super) fn label(
     agent: &RunningAgent,
     prompts: &HashMap<SessionId, String>,
     model: &AppModel,
-) -> Command<Handler> {
+) -> (String, String) {
     let project = model.state.project(agent.project);
     let provider = agent.provider.name();
     let tab = project.and_then(|project| project.tabs.iter().find(|tab| tab.id == agent.tab));
@@ -86,6 +93,17 @@ fn command(
     .filter(|part| !part.is_empty())
     .collect::<Vec<_>>()
     .join(" · ");
+    (title, detail)
+}
+
+fn command(
+    agent: &RunningAgent,
+    prompts: &HashMap<SessionId, String>,
+    model: &AppModel,
+) -> Command<Handler> {
+    let project = model.state.project(agent.project);
+    let provider = agent.provider.name();
+    let (title, detail) = label(agent, prompts, model);
     let directory = project
         .map(|project| project.directory.to_string_lossy().into_owned())
         .unwrap_or_default();
