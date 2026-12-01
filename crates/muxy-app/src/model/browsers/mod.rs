@@ -308,6 +308,7 @@ impl AppModel {
     }
 
     pub(crate) fn start_app_socket(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        Self::serve_agents(window, cx);
         let path = muxy_app_core::browser::api::socket_path(
             self.path
                 .parent()
