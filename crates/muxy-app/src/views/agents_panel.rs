@@ -1,3 +1,4 @@
+pub(crate) mod bridge;
 pub(crate) mod palette;
 pub(crate) mod switcher;
 
