@@ -151,6 +151,7 @@ pub(crate) struct SelectProject {
 
 pub(crate) fn bind_keys(keymap: &Keymap, cx: &mut App) {
     cx.bind_keys(workspace_bindings(keymap));
+    cx.bind_keys(super::agents_panel::switcher::bindings());
 }
 
 fn workspace_bindings(keymap: &impl muxy_core::shortcuts::ShortcutSettings) -> Vec<KeyBinding> {
@@ -297,7 +298,7 @@ impl AppModel {
 }
 
 pub(crate) fn action_handlers(cx: &mut Context<AppModel>) -> gpui::Div {
-    commands::action_handlers(cx)
+    super::agents_panel::switcher::listen(commands::action_handlers(cx), cx)
         .key_context("WorkspaceTabs")
         .on_modifiers_changed(
             cx.listener(|model, event: &gpui::ModifiersChangedEvent, _, cx| {

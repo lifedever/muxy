@@ -142,6 +142,12 @@ working and idle ones, and the agent in the focused pane last, in bold, each
 titled as in the agents panel. Type part of a title, project, worktree, agent,
 or state to narrow the list, and press Return to open the agent's pane.
 
+Hold `Ctrl` and press `Tab` to switch agents the way `Cmd+Tab` switches apps.
+Agents are listed in the order you last used them, so a quick `Ctrl+Tab`
+returns to the previous one. Keep holding `Ctrl` and press `Tab` or
+`Shift+Tab` to move, then let go to open the selected agent; `Esc` cancels.
+With no agent running, `Ctrl+Tab` goes to the next tab.
+
 ## Saved agent sessions
 
 Click the **Agent Sessions** history icon on the right of the titlebar, or use

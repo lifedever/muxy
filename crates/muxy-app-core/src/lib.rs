@@ -51,6 +51,7 @@ pub use window::{WindowBounds, WindowState};
 pub use workspace::Workspace;
 
 mod catalog;
+mod recent_panes;
 
 pub mod settings;
 

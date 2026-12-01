@@ -22,7 +22,7 @@ you can give any of them one.
 | Zoom pane | `Cmd+Shift+Return` |
 | Equalize splits | `Cmd+Ctrl+=` |
 | Resize pane left / right / up / down | `Cmd+Ctrl+Shift+Arrows` |
-| Next / previous tab | `Cmd+]` / `Cmd+[`, or `Ctrl+Tab` / `Ctrl+Shift+Tab` |
+| Next / previous tab | `Cmd+]` / `Cmd+[`, or `Ctrl+Tab` / `Ctrl+Shift+Tab` when no agent runs |
 | Move tab left / right | `Cmd+Opt+Shift+Left` / `Cmd+Opt+Shift+Right` |
 | Rename tab | `Cmd+Shift+R` |
 | Go to tab 1–9 | `Cmd+1`–`Cmd+9` |
@@ -48,6 +48,7 @@ you can give any of them one.
 | Back / forward | `Cmd+Ctrl+Left` / `Cmd+Ctrl+Right` |
 | Toggle sidebar | `Cmd+B` |
 | Agents panel | `Cmd+Opt+A` |
+| Switch agents | Hold `Ctrl` and press `Tab` / `Shift+Tab` |
 | Agent sessions | `Cmd+Opt+S` |
 | Command palette | `Cmd+Shift+P` |
 | Theme picker | `Cmd+Shift+K` |

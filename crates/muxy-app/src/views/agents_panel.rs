@@ -1,4 +1,5 @@
 pub(crate) mod palette;
+pub(crate) mod switcher;
 
 use gpui::prelude::FluentBuilder;
 use gpui::{
