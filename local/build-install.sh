@@ -137,7 +137,29 @@ if ! mv "$INCOMING" "$DEST"; then
     [[ -e "$OUTGOING" ]] && mv "$OUTGOING" "$DEST"
     exit 1
 fi
-rm -rf "$OUTGOING"
+
+RETIRED="$HOME/Library/Application Support/Muxy Dev/retired-apps.noindex"
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+runs_from() {
+    [[ -n "$(lsof -n -a -d txt +D "$1" 2>/dev/null | awk 'NR > 1' || true)" ]]
+}
+if [[ -e "$OUTGOING" ]]; then
+    mkdir -p "$RETIRED"
+    if runs_from "$OUTGOING" && [[ "$(stat -f %d "$INSTALL_DIR")" == "$(stat -f %d "$RETIRED")" ]]; then
+        kept="$RETIRED/$(date +%Y%m%d-%H%M%S)"
+        mkdir -p "$kept"
+        mv "$OUTGOING" "$kept/$APP_NAME.app"
+        "$LSREGISTER" -u "$kept/$APP_NAME.app" >/dev/null 2>&1 || true
+        echo "==> kept the previous build while the server still runs from it: $kept"
+    else
+        rm -rf "$OUTGOING"
+    fi
+fi
+shopt -s nullglob
+for kept in "$RETIRED"/*/; do
+    runs_from "$kept" || rm -rf "$kept"
+done
+shopt -u nullglob
 
 if $was_running; then
     clean_env=()
