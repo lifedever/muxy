@@ -116,10 +116,10 @@ focus. Use the arrow keys and Return to open a row.
   **Reattach to Right Panel** docks it on its last side. The other side's move
   button is also available while floating.
 - **Settings → Appearance → Agents panel rows** lists each agent grouped by
-  project, most urgent first, with its status on the right like its tab, where
+  project, in tab order, with its status on the right like its tab, where
   Return opens its pane; or each project and worktree running agents, with
-  counts, where Return opens the worktree. Completed and idle agents keep their
-  place, so opening a finished agent doesn't move it.
+  counts, where Return opens the worktree. Agents keep their place when their
+  status changes.
 - **Settings → Appearance → Group by project** puts a heading naming each
   project above its agents. It's on by default.
 - **Settings → Appearance → Agents panel density** shows each agent on two

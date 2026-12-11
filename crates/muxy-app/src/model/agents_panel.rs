@@ -382,7 +382,7 @@ impl AppModel {
         let order = self.agents_project_order();
         let rank = |project: &ProjectId| order.get(project).copied().unwrap_or(usize::MAX);
         if self.appearance.agents_panel_grouping == AgentsPanelGrouping::Agents {
-            agents.sort_by_key(|agent| (rank(&agent.project), agent.status.urgency(), agent.order));
+            agents.sort_by_key(|agent| (rank(&agent.project), agent.order));
             return agents.into_iter().map(Entry::Agent).collect();
         }
         let mut entries: Vec<(ProjectId, [usize; 4])> = Vec::new();

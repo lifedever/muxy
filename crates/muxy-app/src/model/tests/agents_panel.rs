@@ -165,10 +165,10 @@ fn the_panel_lists_each_shown_session_once_grouped_by_project(cx: &mut TestAppCo
             order,
             [
                 (home, AgentStatus::Idle),
-                (fixture.root, AgentStatus::Blocked),
                 (fixture.root, AgentStatus::Idle),
+                (fixture.root, AgentStatus::Blocked),
             ],
-            "the most urgent agent leads its project"
+            "agents keep their tab order within a project whatever their status"
         );
         assert_eq!(
             (0..entries.len())
